@@ -18,29 +18,31 @@ const byId = id => document.getElementById(id);
 const album = byId('album');
 const viewer = document.querySelector('dialog');
 const large = byId('large');
-const order = 'g2 b2 g1 b6 b7 g3 b8 g4 g5 b1 b5 b3 b4 t7 t8 t1 t2 f2 f4 f15 f11 f12 f6 f8 f1 f13 t5 t6 t3 t9 t4'.split(' ');
+const order = 'g2 b2 g1 a1 a2 r1 b1 f2 f4 r4 f11 r3 r2 t5 t7 t8 t4 t1'.split(' ');
 const landscape = 'g1 g3 g5 b5 t2 t4 t5 t6 t9'.split(' ');
 // Family frames retain the full group width. Eye positions are fractions of frame height.
 const family = {
   f2: [.26, 'Jyothsna with her brother'],
   f4: [.32, 'Jyothsna kissing her brother on the cheek'],
-  f15:[.30, 'Jyothsna with her mother'],
   f11:[.27, 'Jyothsna and Praveen with her mother'],
-  f12:[.27, 'Family portrait beneath the flowers'],
-  f6: [.26, 'Jyothsna and Praveen with family'],
-  f8: [.28, 'Family portrait with the couple'],
-  f1: [.27, 'The couple with Jyothsna’s brother and family'],
-  f13:[.19, 'Jyothsna and Praveen with her mother, brother and family']
+  r2:[.265, 'Friends celebrating with Jyothsna and Praveen'],
+  r3:[.42, 'A candid moment with friends']
 };
-const familyRatio = id => id==='f15' ? 1 : id==='f13' ? 1350/936 : 16/9;
+const familyRatio = id => id.startsWith('r') ? 1.5 : 16/9;
+const portraits = {
+  a1:'Praveen and Jyothsna in blue', a2:'Jyothsna in monochrome and gold',
+  r1:'Praveen and Jyothsna under the flowers', r4:'Jyothsna with her mother'
+};
 // Eye centres measured on 300px-high proofs. Paired portraits use the mean.
 const eyes = {
+  a1:66,a2:84,r1:70,r4:99,
   g1:110,g2:108,g3:109,g4:110,g5:94,
   b1:96,b2:76,b3:108,b4:88,b5:73,b6:87,b7:81,b8:77,
   t1:102,t2:110,t3:64,t4:90,t5:79,t6:101,t7:88,t8:90,t9:92
 };
 // Horizontal face centres, using the midpoint for paired portraits.
 const focalX = {
+  a1:.5,a2:.5,r1:.51,r4:.47,
   g1:.65,g2:.55,g3:.30,g4:.55,g5:.39,
   b1:.47,b2:.50,b3:.64,b4:.57,b5:.33,b6:.47,b7:.52,b8:.49,
   t1:.51,t2:.454,t3:.48,t4:.49,t5:.51,t6:.50,t7:.458,t8:.486,t9:.49
@@ -55,7 +57,7 @@ const slides = order.map((id,i) => {
   const wide = landscape.includes(id);
   img.width = wide ? 640 : 427;
   img.height = wide ? 427 : 640;
-  img.alt = ({g:'Praveen Kumar',b:'Jyothsna',t:'Jyothsna and Praveen Kumar'})[id[0]] + ' · ' + label(i);
+  img.alt = (portraits[id] || ({g:'Praveen Kumar',b:'Jyothsna',t:'Jyothsna and Praveen Kumar'})[id[0]]) + ' · ' + label(i);
   if(family[id]){
     img.width=640;
     img.height=Math.round(640/familyRatio(id));
