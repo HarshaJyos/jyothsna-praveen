@@ -23,8 +23,14 @@
     <button id="openFilm">Tap to open</button>
     <small>14 seconds · With sound</small>
   </div>
-  <button id="skipFilm">Skip to invitation →</button>
-  <button id="sound" hidden>Mute</button>
+  <button id="skipFilm">Skip</button>
+  <button id="sound" hidden aria-label="Mute">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+      <path class="waves" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>
+      <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+    </svg>
+  </button>
 </div><div id='site'>
 <a class="skip-link" href="#invitation">Skip to invitation</a>
 <header class="site-header"><a class="monogram" href="#home" aria-label="Jyothsna and Praveen home">J<span>·</span>P</a><nav aria-label="Main navigation"><a href="#celebrations">Celebrations</a><a href="#family">Our families</a><a href="#gallery">Gallery</a><a href="#venue">Venue</a></nav><a class="header-date" href="#celebrations">27–28 Jan 2027</a></header>

@@ -164,10 +164,13 @@ dialog{touch-action:pan-y pinch-zoom}
 .signature{font:clamp(38px,min(10vw,8vh),88px)/1.35 Snell,cursive;color:var(--wine);margin:4vh 0}
 #openFilm{color:white;background:var(--wine);min-width:176px;margin-top:4vh}
 .cover small{font:13px Figtree,sans-serif;margin-top:12px}
-#skipFilm,#sound{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));margin:0;border:none;background:transparent;color:var(--wine);padding:10px 14px}
+#skipFilm,#sound{width:auto;min-height:44px;position:absolute;bottom:max(24px,env(safe-area-inset-bottom));margin:0;border:none;background:transparent;color:var(--wine);padding:10px 14px}
 .playing #skipFilm,.playing #sound{color:white;background:#170d13ad;border-radius:25px}
 .playing #skipFilm{right:18px}
-#sound{left:18px}
+#opening #sound{left:18px;width:44px;height:44px;padding:0;display:grid;place-items:center}
+#opening #sound[hidden],#sound.muted .waves,#sound:not(.muted) .silent{display:none}
+#opening #skipFilm{min-width:70px}
+#opening.playing #skipFilm{bottom:max(24px,env(safe-area-inset-bottom))}
 .playing .cover{visibility:hidden}
 html:has(#site[inert]){overflow:hidden}
 #site[inert] #invitation>*,#site[inert] .vows{animation:none}
@@ -175,7 +178,7 @@ html:has(#site[inert]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){#opening,.cover{transition:opacity .75s ease}.playing .cover{opacity:0;transition:opacity .42s,visibility 0s .42s}}
 #opening.leaving{opacity:0;pointer-events:none}
 #invitation,.cover{container-type:inline-size} #invitation::before,.cover::before,#invitation::after,.cover::after{height:min(100%,100cqw)} #invitation::after,.cover::after{top:auto} #home{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} @media(max-width:900px){#home{grid-template-columns:100%}}
-#sound[hidden]{display:none} #openFilm:focus:not(:focus-visible){outline:none} #opening:not(.playing) #skipFilm{bottom:32px;background:#fcf7edda;border-radius:24px}
+#openFilm:focus:not(:focus-visible){outline:none} #opening:not(.playing) #skipFilm{bottom:32px;background:#fcf7edda;border-radius:24px}
 /* Keep wider group photographs intact around the shared eye line. */
 #album button[data-photo^="f"]{overflow:visible;background:transparent;pointer-events:none}
 #album button[data-photo^="f"] img{pointer-events:auto;cursor:zoom-in}

@@ -300,7 +300,8 @@ function initOpening(){
   video.onerror=enter;
   sound.onclick=()=>{
     video.muted=!video.muted;
-    sound.textContent=video.muted?'Unmute':'Mute';
+    sound.setAttribute('aria-label',video.muted?'Unmute':'Mute');
+    sound.classList.toggle('muted',video.muted);
   };
   startFilm.onclick=()=>{
     video.muted=false;
