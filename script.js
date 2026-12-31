@@ -1,596 +1,314 @@
-/**
- * Engagement Ceremony Invitation Script
- * Mandapalli Jyothsna & Palleti Praveen Kumar
- * Features:
- *  - Ultra-smooth Lenis Momentum Scroll with zero jank
- *  - High-performance 60/120fps Flower Petal & Sparkle Canvas Engine
- *  - Web Audio API Classical Ambient Wedding Synthesizer
- *  - Live Dynamic Countdown to 03 October 2026
- *  - Google Calendar & .ics Download Integration
- *  - Pushpa Vrishti (Flower Shower) Launcher
- *  - Digital Guestbook & Live Feed
- */
-
-// Force browser to start at hero section at every refresh
-if ('scrollRestoration' in history) {
-  history.scrollRestoration = 'manual';
-}
-window.scrollTo(0, 0);
-
-window.addEventListener('beforeunload', () => {
-  window.scrollTo(0, 0);
-});
-
-let lenisInstance = null;
-
-document.addEventListener('DOMContentLoaded', () => {
-  // Always ensure top position
-  window.scrollTo(0, 0);
-
-  // Initialize Lucide icons
-  if (window.lucide) {
-    window.lucide.createIcons();
-  }
-
-  // Initialize Ultra-Smooth Lenis Scrolling
-  initSmoothScroll();
-
-  initDoorIntroSequence();
-  initPetalCanvas();
-  initCountdown();
-  initScrollReveal();
-  setupCalendarHandlers();
-});
-
-/* ==========================================================================
-   1. LENIS ULTRA-SMOOTH MOMENTUM SCROLLING
-   ========================================================================== */
-function initSmoothScroll() {
-  if (typeof Lenis === 'function') {
-    lenisInstance = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
-      infinite: false
-    });
-
-    function raf(time) {
-      lenisInstance.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-  }
-}
-
-function scrollToSection(id) {
-  const target = document.getElementById(id);
-  if (!target) return;
-
-  if (lenisInstance) {
-    lenisInstance.scrollTo(target, {
-      offset: 0,
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
-    });
-  } else {
-    target.scrollIntoView({ behavior: 'smooth' });
-  }
-}
-
-/* ==========================================================================
-   2. HIGH-PERFORMANCE PETAL & SPARKLE CANVAS (OPTIMIZED 60/120FPS)
-   ========================================================================== */
-let canvas, ctx;
-let particles = [];
-const PARTICLE_COUNT = 32;
-
-const petalPalette = [
-  { fill: '#A876B5', stroke: '#7A4B85', type: 'lilac' },
-  { fill: '#D8B4E2', stroke: '#A876B5', type: 'soft_mauve' },
-  { fill: '#FFFFFF', stroke: '#EAD7F0', type: 'white_lily' },
-  { fill: '#E5BE6B', stroke: '#C99B42', type: 'gold_petal' },
-  { fill: '#FFF5DC', stroke: '#E5BE6B', type: 'sparkle' }
-];
-
-function initPetalCanvas() {
-  canvas = document.getElementById('petalCanvas');
-  if (!canvas) return;
-  ctx = canvas.getContext('2d', { alpha: true });
-
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas, { passive: true });
-
-  particles = [];
-  for (let i = 0; i < PARTICLE_COUNT; i++) {
-    particles.push(createParticle(true));
-  }
-
-  // Throttle mouse interaction for smooth FPS
-  let lastMove = 0;
-  window.addEventListener('mousemove', (e) => {
-    const now = performance.now();
-    if (now - lastMove > 60) {
-      lastMove = now;
-      particles.push({
-        x: e.clientX,
-        y: e.clientY,
-        size: Math.random() * 7 + 4,
-        speedX: (Math.random() - 0.5) * 2,
-        speedY: Math.random() * 1.5 + 1,
-        rotation: Math.random() * 360,
-        rotationSpeed: (Math.random() - 0.5) * 3,
-        color: petalPalette[Math.floor(Math.random() * petalPalette.length)],
-        opacity: 0.85,
-        decay: 0.02
-      });
-    }
-  }, { passive: true });
-
-  animateParticles();
-}
-
-function resizeCanvas() {
-  if (!canvas) return;
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-
-function createParticle(randomY = false) {
-  return {
-    x: Math.random() * (canvas ? canvas.width : window.innerWidth),
-    y: randomY ? Math.random() * (canvas ? canvas.height : window.innerHeight) : -20,
-    size: Math.random() * 9 + 5,
-    speedX: Math.sin(Math.random() * Math.PI * 2) * 1.1 + (Math.random() - 0.5),
-    speedY: Math.random() * 1.4 + 0.8,
-    rotation: Math.random() * 360,
-    rotationSpeed: (Math.random() - 0.5) * 2,
-    oscillationSpeed: Math.random() * 0.02 + 0.01,
-    seed: Math.random() * 100,
-    color: petalPalette[Math.floor(Math.random() * petalPalette.length)],
-    opacity: Math.random() * 0.4 + 0.5,
-    decay: 0
-  };
-}
-
-function animateParticles() {
-  if (!ctx || !canvas) return;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
-    p.y += p.speedY;
-    p.seed += p.oscillationSpeed;
-    p.x += Math.sin(p.seed) * 0.9 + p.speedX * 0.15;
-    p.rotation += p.rotationSpeed;
-
-    if (p.decay > 0) {
-      p.opacity -= p.decay;
-      if (p.opacity <= 0) {
-        particles.splice(i, 1);
-        continue;
-      }
-    }
-
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate((p.rotation * Math.PI) / 180);
-    ctx.globalAlpha = p.opacity;
-
-    if (p.color.type === 'sparkle') {
-      ctx.fillStyle = p.color.fill;
-      ctx.beginPath();
-      ctx.arc(0, 0, p.size * 0.3, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      ctx.fillStyle = p.color.fill;
-      ctx.strokeStyle = p.color.stroke;
-      ctx.lineWidth = 0.5;
-      ctx.beginPath();
-      ctx.moveTo(0, -p.size);
-      ctx.bezierCurveTo(p.size * 0.7, -p.size * 0.5, p.size * 0.7, p.size * 0.5, 0, p.size);
-      ctx.bezierCurveTo(-p.size * 0.7, p.size * 0.5, -p.size * 0.7, -p.size * 0.5, 0, -p.size);
-      ctx.fill();
-      ctx.stroke();
-    }
-
-    ctx.restore();
-
-    if (p.y > canvas.height + 25 && p.decay === 0) {
-      particles[i] = createParticle(false);
-    }
-  }
-
-  requestAnimationFrame(animateParticles);
-}
-
-/* ==========================================================================
-   3. GRAND CEREMONY DOOR OPENING INTRO SEQUENCE & FULLSCREEN GLOW
-   ========================================================================== */
-function initDoorIntroSequence() {
-  const overlay = document.getElementById('introVideoOverlay');
-  const video = document.getElementById('introDoorVideo');
-  const tapBadge = document.getElementById('tapToOpenBadge');
-  const glow = document.getElementById('screenGlowEffect');
-
-  if (!overlay || !video) return;
-
-  // Guarantee hero section is ready at top
-  window.scrollTo(0, 0);
-  if (lenisInstance) {
-    lenisInstance.scrollTo(0, { immediate: true });
-  }
-
-  // Pre-load video immediately
+const message = 'With the blessings of our elders, join Mandapalli Jyothsna and Palleti Praveen Kumar for Pradhanam on 27 January 2027 and the wedding on 28 January 2027. Both celebrations begin at 10:00 AM at Sri Convention, Kondagunturu, Kesavaram Road.';
+const publicSite = /^https?:$/.test(location.protocol) && !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+const text = publicSite ? message + ' ' + location.href.split('#')[0] : message;
+const feedback = document.querySelector('#status');
+document.querySelector('#share').onclick = async () => {
   try {
-    video.muted = true;
-    video.defaultMuted = true;
-    video.load();
-  } catch (e) {}
-
-  let hasStarted = false;
-  let hasTriggeredGlow = false;
-
-  function startIntroDoorPlay(e) {
-    if (e && e.stopPropagation) {
-      e.stopPropagation();
-    }
-    if (hasStarted) return;
-    hasStarted = true;
-
-    if (tapBadge) {
-      tapBadge.classList.add('faded');
-    }
-
-    // Always ensure muted=true on video element for guaranteed instant playback in all browsers
-    video.muted = true;
-    video.defaultMuted = true;
-    video.currentTime = 0;
-
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.then(() => {
-        // Video playing smoothly
-      }).catch((err) => {
-        console.warn("Autoplay notice, retrying with direct play:", err);
-        video.muted = true;
-        video.play().catch(() => {
-          onDoorOpeningFinish();
-        });
-      });
-    }
-
-    // Start melodious harp accompaniment via Web Audio
-    try {
-      toggleAudio(true);
-    } catch (e) {}
-
-    // Safety timeout in case video ends or stalls unexpectedly
-    setTimeout(() => {
-      if (!hasTriggeredGlow) {
-        onDoorOpeningFinish();
-      }
-    }, 6000);
+    if (navigator.share) await navigator.share({text});
+    else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(text);
+      feedback.textContent = 'Invitation copied.';
+    } else feedback.textContent = text;
+  } catch (error) {
+    if (error.name !== 'AbortError') feedback.textContent = text;
   }
+};
 
-  // Attach listeners across all interaction types
-  overlay.addEventListener('click', startIntroDoorPlay);
-  overlay.addEventListener('pointerdown', startIntroDoorPlay);
-  overlay.addEventListener('touchstart', startIntroDoorPlay, { passive: true });
-  if (tapBadge) {
-    tapBadge.addEventListener('click', startIntroDoorPlay);
-    tapBadge.addEventListener('pointerdown', startIntroDoorPlay);
+const byId = id => document.getElementById(id);
+const album = byId('album');
+const viewer = document.querySelector('dialog');
+const large = byId('large');
+const order = 'g2 b2 g1 b6 b7 g3 b8 g4 g5 b1 b5 b3 b4 t7 t8 t1 t2 f2 f4 f15 f11 f12 f6 f8 f1 f13 t5 t6 t3 t9 t4'.split(' ');
+const landscape = 'g1 g3 g5 b5 t2 t4 t5 t6 t9'.split(' ');
+// Family frames retain the full group width. Eye positions are fractions of frame height.
+const family = {
+  f2: [.26, 'Jyothsna with her brother'],
+  f4: [.32, 'Jyothsna kissing her brother on the cheek'],
+  f15:[.30, 'Jyothsna with her mother'],
+  f11:[.27, 'Jyothsna and Praveen with her mother'],
+  f12:[.27, 'Family portrait beneath the flowers'],
+  f6: [.26, 'Jyothsna and Praveen with family'],
+  f8: [.28, 'Family portrait with the couple'],
+  f1: [.27, 'The couple with Jyothsna’s brother and family'],
+  f13:[.19, 'Jyothsna and Praveen with her mother, brother and family']
+};
+const familyRatio = id => id==='f15' ? 1 : id==='f13' ? 1350/936 : 16/9;
+// Eye centres measured on 300px-high proofs. Paired portraits use the mean.
+const eyes = {
+  g1:110,g2:108,g3:109,g4:110,g5:94,
+  b1:96,b2:76,b3:108,b4:88,b5:73,b6:87,b7:81,b8:77,
+  t1:102,t2:110,t3:64,t4:90,t5:79,t6:101,t7:88,t8:90,t9:92
+};
+// Horizontal face centres, using the midpoint for paired portraits.
+const focalX = {
+  g1:.65,g2:.55,g3:.30,g4:.55,g5:.39,
+  b1:.47,b2:.50,b3:.64,b4:.57,b5:.33,b6:.47,b7:.52,b8:.49,
+  t1:.51,t2:.454,t3:.48,t4:.49,t5:.51,t6:.50,t7:.458,t8:.486,t9:.49
+};
+for(const [id,[eye]] of Object.entries(family)) eyes[id]=300*eye;
+const photoURL = (id, size) => 'img/album-' + id + '-' + size + '.webp';
+const label = i => String(i+1).padStart(2,'0') + ' / ' + order.length;
+let current = innerWidth > 700 ? 2 : 0;
+const slides = order.map((id,i) => {
+  const btn = document.createElement('button');
+  const img = new Image();
+  const wide = landscape.includes(id);
+  img.width = wide ? 640 : 427;
+  img.height = wide ? 427 : 640;
+  img.alt = ({g:'Praveen Kumar',b:'Jyothsna',t:'Jyothsna and Praveen Kumar'})[id[0]] + ' · ' + label(i);
+  if(family[id]){
+    img.width=640;
+    img.height=Math.round(640/familyRatio(id));
+    img.alt=family[id][1]+' · '+label(i);
   }
-
-  function onDoorOpeningFinish() {
-    if (hasTriggeredGlow) return;
-    hasTriggeredGlow = true;
-
-    // Trigger full screen radiant heavenly glow
-    if (glow) {
-      glow.classList.add('active-glow');
-    }
-
-    setTimeout(() => {
-      // Dismiss video overlay behind the glow
-      overlay.classList.add('dismissed');
-
-      // Guarantee hero section is shown
-      window.scrollTo(0, 0);
-      if (lenisInstance) {
-        lenisInstance.scrollTo(0, { immediate: true });
-      }
-
-      // Shower flower petals
-      triggerGrandFlowerShower();
-
-      // Smoothly dissolve the glow to reveal the website hero section
-      if (glow) {
-        glow.classList.remove('active-glow');
-        glow.classList.add('fading-glow');
-        setTimeout(() => {
-          glow.classList.remove('fading-glow');
-        }, 900);
-      }
-    }, 450);
+  img.loading = 'lazy';
+  img.src = photoURL(id,640);
+  btn.style.setProperty('--ratio',family[id] ? familyRatio(id) : wide ? '1.5' : '.667');
+  btn.dataset.photo = id;
+  btn.append(img);
+  btn.onclick = () => {
+    viewer.showModal();
+    display(i);
+  };
+  album.append(btn);
+  return btn;
+});
+function display(i) {
+  current = (i + slides.length) % slides.length;
+  large.style.setProperty('--eye',eyes[order[current]] / 300);
+  large.alt = slides[current].firstChild.alt;
+  large.src = photoURL(order[current],2160);
+  byId('count').textContent = label(current);
+  for(const offset of [-1,1]) {
+    const neighbor = new Image();
+    neighbor.src = photoURL(order[(current+offset+slides.length)%slides.length],2160);
   }
-
-  video.addEventListener('ended', onDoorOpeningFinish);
-
-  video.addEventListener('timeupdate', () => {
-    if (video.duration && video.duration > 0) {
-      // Near end of the door opening video, start radiant glow transition
-      if (video.currentTime >= video.duration - 0.35) {
-        onDoorOpeningFinish();
-      }
-    }
-  });
-
-  video.addEventListener('error', (e) => {
-    console.warn("Video load error:", e);
-    onDoorOpeningFinish();
+}
+// Identical strips on each side keep the seam outside the viewport.
+function duplicateStrip(){
+  return slides.map((slide,i)=>{
+    const copy=slide.cloneNode(true);
+    copy.tabIndex=-1;
+    copy.setAttribute('aria-hidden','true');
+    copy.onclick=slide.onclick;
+    return copy;
   });
 }
-
-/* ==========================================================================
-   4. WEDDING BACKGROUND MUSIC (IMG/AUDIO.MP3 IN CONTINUOUS LOOP)
-   ========================================================================== */
-let weddingAudio = null;
-let isAudioPlaying = false;
-
-function initWeddingAudio() {
-  if (!weddingAudio) {
-    weddingAudio = new Audio('img/audio.mp3');
-    weddingAudio.loop = true;
-    weddingAudio.preload = 'auto';
-    weddingAudio.volume = 0.85;
-  }
+const before=duplicateStrip(), after=duplicateStrip();
+album.prepend(...before);
+album.append(...after);
+let period=0, origin=0, centres=[];
+function center(i,behavior='auto'){
+  current=(i+slides.length)%slides.length;
+  if(!period)return;
+  const offset=centres[current];
+  const rounds=Math.round((album.scrollLeft-offset)/period);
+  album.scrollTo({left:offset+rounds*period,behavior});
 }
-
-function startWeddingMelody() {
-  initWeddingAudio();
-  if (weddingAudio) {
-    const playPromise = weddingAudio.play();
-    if (playPromise !== undefined) {
-      playPromise.then(() => {
-        isAudioPlaying = true;
-        updateAudioBtnUI();
-      }).catch((err) => {
-        console.warn("Audio waiting for user gesture:", err);
-      });
-    }
-  }
+function wrap(x){
+  if(!period)return x;
+  // Rebase well away from either end, even during a short manual swipe.
+  if(x>origin+period*1.25)return x-period;
+  if(x<origin-period*.25)return x+period;
+  return x;
 }
-
-function stopWeddingMelody() {
-  if (weddingAudio && isAudioPlaying) {
-    weddingAudio.pause();
-    isAudioPlaying = false;
-    updateAudioBtnUI();
-  }
-}
-
-function toggleAudio(forcePlay = null) {
-  if (forcePlay === true) {
-    if (!isAudioPlaying) startWeddingMelody();
-  } else if (forcePlay === false) {
-    stopWeddingMelody();
-  } else {
-    if (isAudioPlaying) {
-      stopWeddingMelody();
-    } else {
-      startWeddingMelody();
-    }
-  }
-}
-
-const audioToggleBtn = document.getElementById('audioToggleBtn');
-if (audioToggleBtn) {
-  audioToggleBtn.addEventListener('click', () => toggleAudio());
-}
-
-function updateAudioBtnUI() {
-  if (!audioToggleBtn) return;
-  if (isAudioPlaying) {
-    audioToggleBtn.classList.add('playing');
-    audioToggleBtn.setAttribute('title', 'Pause Melody');
-  } else {
-    audioToggleBtn.classList.remove('playing');
-    audioToggleBtn.setAttribute('title', 'Play Wedding Melody');
-  }
-}
-
-/* ==========================================================================
-   5. LIVE COUNTDOWN TIMER (03 OCTOBER 2026)
-   ========================================================================== */
-function initCountdown() {
-  const targetDate = new Date('2026-10-03T10:00:00+05:30').getTime();
-
-  const daysEl = document.getElementById('daysVal');
-  const hoursEl = document.getElementById('hoursVal');
-  const minsEl = document.getElementById('minsVal');
-  const secsEl = document.getElementById('secsVal');
-
-  if (!daysEl) return;
-
-  function updateTimer() {
-    const now = new Date().getTime();
-    const difference = targetDate - now;
-
-    if (difference <= 0) {
-      daysEl.innerText = "00";
-      hoursEl.innerText = "00";
-      minsEl.innerText = "00";
-      secsEl.innerText = "00";
+function framePhotos(){
+  const frames = slides.map(el=>[el.clientWidth,el.clientHeight]);
+  slides.forEach((slide,i)=>{
+    const id=order[i], [width,height]=frames[i];
+    if(family[id]){
+      const photo=slide.firstChild;
+      const h=width/familyRatio(id);
+      photo.style.width='100%';
+      photo.style.height=h+'px';
+      photo.style.left='0';
+      photo.style.top=(height*.28-h*family[id][0])+'px';
       return;
     }
-
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-    daysEl.innerText = String(days).padStart(2, '0');
-    hoursEl.innerText = String(hours).padStart(2, '0');
-    minsEl.innerText = String(minutes).padStart(2, '0');
-    secsEl.innerText = String(seconds).padStart(2, '0');
-  }
-
-  updateTimer();
-  setInterval(updateTimer, 1000);
+    const aspect=landscape.includes(id)?1.5:2/3;
+    const eye=eyes[id]/300, x=focalX[id];
+    const horizontal=width/(2*Math.min(x,1-x)*aspect);
+    const h=Math.max(height*.28/eye,height*.72/(1-eye),width/aspect,
+      Math.min(horizontal,height*(id==='b3'?1.28:1.29)));
+    const w=h*aspect;
+    const img=slide.firstChild;
+    img.style.height=h+'px';
+    img.style.width=w+'px';
+    img.style.left=Math.min(0,Math.max(width-w,width/2-x*w))+'px';
+    img.style.top=(height*.28-eye*h)+'px';
+  });
 }
+new ResizeObserver(()=>{
+  framePhotos();
+  slides.forEach((el,i)=>{
+    for(const copy of [before[i],after[i]])copy.firstChild.style.cssText=el.firstChild.style.cssText;
+  });
+  const mid=el=>el.getBoundingClientRect().left+el.getBoundingClientRect().width/2;
+  centres=slides.map(el=>mid(el)-mid(album)+album.scrollLeft);
+  origin=centres[0];
+  period=mid(after[0])-mid(slides[0]);
+  position=centres[current];
+  album.scrollTo({left:position,behavior:'instant'});
+}).observe(album);
+byId('position').textContent=label(current);
+album.onscroll=()=>{
+  if(viewer.open || !period)return;
+  const x=wrap(album.scrollLeft);
+  if(Math.abs(x-album.scrollLeft)>1)album.scrollTo({left:x,behavior:'instant'});
+  const distance=c=>Math.abs(c-x-Math.round((c-x)/period)*period);
+  current=centres.reduce((best,c,i)=>distance(c)<distance(centres[best])?i:best,0);
+  if(byId('position').textContent!==label(current))byId('position').textContent=label(current);
+};
+byId('back').onclick = ()=>center(current-1);
+byId('forward').onclick = ()=>center(current+1);
+byId('exit').onclick = ()=>viewer.close();
+byId('prev').onclick = ()=>display(current-1);
+byId('next').onclick = ()=>display(current+1);
+viewer.onclose = ()=>{
+  pauseBriefly();
+  center(current,'instant');
+  slides[current].focus({preventScroll:true});
+  if(!slides[current].matches(':focus-visible'))slides[current].blur();
+};
+viewer.onkeydown = e=>{
+  if(e.key==='ArrowRight')display(current+1);
+  if(e.key==='ArrowLeft')display(current-1);
+};
+let start;
+viewer.onpointerdown = e=>{
+  start=e.isPrimary ? [e.clientX,e.clientY] : null;
+  if (e.target.closest("button")) { start=null; return; } viewer.setPointerCapture(e.pointerId);
+};
+large.draggable=false;
+viewer.onpointercancel=()=>{start=null};
+viewer.onpointerup=e=>{
+  if(!start)return;
+  const dx=e.clientX-start[0],dy=e.clientY-start[1];
+  if(Math.abs(dx)>Math.max(40,Math.abs(dy)*1.4))display(current-Math.sign(dx));
+  start=null;
+};
 
-/* ==========================================================================
-   6. CALENDAR INTEGRATION
-   ========================================================================== */
-function setupCalendarHandlers() {
-  const googleBtn = document.getElementById('googleCalBtn');
 
-  const eventDetails = {
-    title: "Engagement Ceremony | Mandapalli Jyothsna & Palleti Praveen Kumar",
-    description: "Cordially invite you to celebrate the Engagement Ceremony of Mandapalli Jyothsna & Palleti Praveen Kumar.\n\nBride's Parents: Late Mandapalli Prasad & Mrs. Vijaya\nGroom's Parents: Palleti Ganeswara Rao & Mrs. Mary\n\nVenue: S.S. Venue, Kondagunturu\nMap: https://maps.app.goo.gl/o4W5Bzf2MsF22cyV8",
-    location: "S.S. Venue, Kondagunturu, Andhra Pradesh, India",
-    startDate: "20261003T043000Z",
-    endDate: "20261003T093000Z"
+
+
+
+// Follow native scrolling during interaction and resume from its final position.
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const toggle = byId('motion');
+const gallery = byId('gallery');
+let paused = reduced.matches, visible = false, hovering = false, holding = false;
+let started = 0, frame = 0, timer, resumeAt = 0, previous = 0, position = 0;
+function pauseBriefly(){
+  resumeAt = performance.now()+4000;
+  schedule();
+}
+function schedule(){
+  cancelAnimationFrame(frame);
+  clearTimeout(timer);
+  previous = 0;
+  if(paused || !visible || document.hidden || viewer.open || hovering || holding ||
+     gallery.querySelector(':focus-visible:not(#motion)')) return;
+  const delay = resumeAt-performance.now();
+  if(delay>0){timer=setTimeout(schedule,delay+5);return}
+  position = album.scrollLeft - (parseFloat(album.style.getPropertyValue('--fraction')) || 0);
+  started = performance.now();
+  frame=requestAnimationFrame(glide);
+}
+function glide(now){
+  const elapsed = previous ? Math.min(now-previous,48) : 0;
+  previous=now;
+  const ramp=Math.min(1,(now-started)/900);
+  const speed=(innerWidth<700 ? 18 : 25)*ramp*ramp*(3-2*ramp);
+  position=wrap(position+speed*elapsed/1000);
+  album.scrollTo({left:position,behavior:'instant'});
+  // Compensate for browser scroll offsets rounded to whole device pixels.
+  album.style.setProperty('--fraction',(album.scrollLeft-position)+'px');
+  frame=requestAnimationFrame(glide);
+}
+function updateToggle(){
+  toggle.textContent=paused?'▶':'Ⅱ';
+  toggle.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');
+  schedule();
+}
+toggle.onclick=()=>{
+  paused=!paused;
+  resumeAt=0;
+  updateToggle();
+};
+reduced.onchange=()=>{paused=reduced.matches;updateToggle()};
+new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;
+  schedule();
+},{threshold:0.15}).observe(album);
+album.addEventListener('pointerenter',e=>{
+  if(e.pointerType==='mouse'){hovering=true;schedule()}
+});
+album.addEventListener('pointerleave',()=>{hovering=false;pauseBriefly()});
+gallery.addEventListener('pointerdown',()=>{holding=true;schedule()});
+for(const type of ['pointerup','pointercancel']) window.addEventListener(type,()=>{
+  if(holding){holding=false;pauseBriefly()}
+});
+gallery.addEventListener('wheel',pauseBriefly,{passive:true});
+gallery.addEventListener('focusin',schedule);
+gallery.addEventListener('focusout',()=>requestAnimationFrame(schedule));
+gallery.addEventListener('keydown',pauseBriefly);
+album.addEventListener('scroll',()=>{
+  if(performance.now()<resumeAt && !holding)pauseBriefly();
+},{passive:true});
+document.addEventListener('visibilitychange',schedule);
+window.addEventListener('resize',pauseBriefly);
+large.onload=()=>{
+  if(!reduced.matches)large.animate([{opacity:.35},{opacity:1}],{duration:360,easing:'ease-out'});
+};
+updateToggle();
+
+const entrance = new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(!entry.isIntersecting)continue;
+    entrance.unobserve(entry.target);
+    if(!reduced.matches)entry.target.animate(
+      [{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],
+      {duration:850,delay:entry.target.matches('article+article')?110:0,
+       easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+  }
+},{threshold:.08});
+document.querySelectorAll('#celebrations h2,.intro,.pair article,#family h2,#family .pair+p,#gallery h2,#venue>*,#close h2,#close .button').forEach(el=>entrance.observe(el));
+
+
+function initOpening(){
+  if(location.hash)return;
+  const opening=byId('opening'), site=byId('site'), video=opening.querySelector('video');
+  const startFilm=byId('openFilm'),skip=byId('skipFilm'),sound=byId('sound');
+  let done=false;
+  function enter(){
+    if(done)return;
+    done=true;
+    video.pause();
+    opening.classList.add('leaving');
+    site.inert=false;
+    window.scrollTo({top:0,behavior:'instant'});
+    document.querySelector('.skip-link').focus({preventScroll:true});
+    document.querySelector('.skip-link').blur();
+    setTimeout(()=>opening.hidden=true,reduced.matches?0:780);
+  }
+  opening.hidden=false;
+  site.inert=true;
+  startFilm.focus({preventScroll:true});
+  skip.onclick=enter;
+  opening.onkeydown=e=>{if(e.key==='Escape')enter()};
+  video.onended=enter;
+  video.onerror=enter;
+  sound.onclick=()=>{
+    video.muted=!video.muted;
+    sound.textContent=video.muted?'Unmute':'Mute';
   };
-
-  if (googleBtn) {
-    googleBtn.addEventListener('click', () => {
-      const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventDetails.title)}&dates=${eventDetails.startDate}/${eventDetails.endDate}&details=${encodeURIComponent(eventDetails.description)}&location=${encodeURIComponent(eventDetails.location)}`;
-      window.open(gCalUrl, '_blank');
-    });
-  }
+  startFilm.onclick=()=>{
+    video.muted=false;
+    opening.classList.add('playing');
+    sound.hidden=false;
+    skip.focus({preventScroll:true});
+    video.play().catch(enter);
+  };
+  video.onclick=()=>{if(video.paused&&!done)video.play().catch(enter)};
 }
-
-/* ==========================================================================
-   7. FLOWER SHOWER
-   ========================================================================== */
-let blessingCount = 1248;
-
-function triggerGrandFlowerShower() {
-  if (typeof confetti === 'function') {
-    const count = 160;
-    const defaults = {
-      origin: { y: 0.7 },
-      colors: ['#A876B5', '#D8B4E2', '#E5BE6B', '#FFF5DC', '#FFFFFF', '#7A4B85']
-    };
-
-    function fire(particleRatio, opts) {
-      confetti(Object.assign({}, defaults, opts, {
-        particleCount: Math.floor(count * particleRatio)
-      }));
-    }
-
-    fire(0.25, { spread: 26, startVelocity: 50 });
-    fire(0.2, { spread: 60 });
-    fire(0.35, { spread: 100, decay: 0.91, scalar: 1.2 });
-    fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.4 });
-    fire(0.1, { spread: 120, startVelocity: 45 });
-  }
-
-  blessingCount++;
-  const display = document.getElementById('blessingCountDisplay');
-  if (display) {
-    display.innerText = blessingCount.toLocaleString();
-    display.style.transform = 'scale(1.2)';
-    display.style.color = '#7A4B85';
-    setTimeout(() => {
-      display.style.transform = 'scale(1)';
-      display.style.color = '';
-    }, 300);
-  }
-}
-
-/* ==========================================================================
-   8. GUESTBOOK & WISHES
-   ========================================================================== */
-function insertQuickWish(text) {
-  const messageInput = document.getElementById('guestMessage');
-  if (messageInput) {
-    messageInput.value = text;
-    messageInput.focus();
-  }
-}
-
-function handleSendWish(event) {
-  event.preventDefault();
-  const nameInput = document.getElementById('guestName');
-  const messageInput = document.getElementById('guestMessage');
-  const feed = document.getElementById('wishesFeed');
-
-  if (!nameInput || !messageInput || !feed) return;
-
-  const name = nameInput.value.trim();
-  const msg = messageInput.value.trim();
-
-  if (!name || !msg) return;
-
-  const newWish = document.createElement('div');
-  newWish.className = 'wish-item';
-  newWish.innerHTML = `
-    <div class="wish-meta">
-      <span class="wish-sender"><i data-lucide="heart"></i> ${escapeHtml(name)}</span>
-      <span class="wish-date">Just now</span>
-    </div>
-    <p class="wish-text">${escapeHtml(msg)}</p>
-  `;
-
-  feed.prepend(newWish);
-  if (window.lucide) window.lucide.createIcons();
-
-  triggerGrandFlowerShower();
-
-  nameInput.value = '';
-  messageInput.value = '';
-
-  alert("Thank you for sending your heartfelt blessings to Jyothsna & Praveen!");
-}
-
-function escapeHtml(str) {
-  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-}
-
-/* ==========================================================================
-   9. WHATSAPP & LINK SHARE
-   ========================================================================== */
-function shareOnWhatsApp() {
-  const text = `*Engagement Ceremony Invitation*\n\nWith the blessings of our beloved elders, we cordially invite you to celebrate the Engagement Ceremony of\n*Mandapalli Jyothsna* & *Palleti Praveen Kumar*\n\nDate: 03 October 2026\nVenue: S.S. Venue, Kondagunturu\n\nView the digital card online: ${window.location.href}`;
-  const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
-  window.open(url, '_blank');
-}
-
-function copyInviteLink() {
-  navigator.clipboard.writeText(window.location.href).then(() => {
-    const copyText = document.getElementById('copyLinkText');
-    if (copyText) {
-      copyText.innerText = 'Link Copied! ✓';
-      setTimeout(() => {
-        copyText.innerText = 'Copy Invitation Link';
-      }, 2500);
-    }
-  }).catch(() => {
-    alert("Link: " + window.location.href);
-  });
-}
-
-/* ==========================================================================
-   10. SCROLL REVEAL OBSERVER
-   ========================================================================== */
-function initScrollReveal() {
-  const reveals = document.querySelectorAll('.reveal-up');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-      }
-    });
-  }, {
-    threshold: 0.08,
-    rootMargin: '0px 0px -20px 0px'
-  });
-
-  reveals.forEach(el => observer.observe(el));
-}
+initOpening();

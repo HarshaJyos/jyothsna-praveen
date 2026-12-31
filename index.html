@@ -1,387 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Engagement Ceremony — Mandapalli Jyothsna &amp; Palleti Praveen Kumar</title>
-<meta name="description" content="Engagement Ceremony of Mandapalli Jyothsna and Palleti Praveen Kumar on 03 October 2026 at S.S. Venue, Kondagunturu.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jyothsna · Praveen Kumar | 28 January 2027</title>
+<meta name="description" content="Together with their families, Mandapalli Jyothsna and Palleti Praveen Kumar invite you to celebrate their wedding on 28 January 2027 at 10:00 AM at Sri Convention, Kondagunturu.">
 <meta name="robots" content="noindex">
-
-<!-- Google Fonts (Curated Luxury Wedding Typography Suite) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cinzel+Decorative:wght@600;700;900&family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Great+Vibes&family=Imperial+Script&family=Italianno&family=Josefin+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<!-- Lucide Icons & Canvas Confetti -->
-<script src="https://unpkg.com/lucide@latest"></script>
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-<script src="lenis.min.js"></script>
-
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#f6f2eb">
+<meta property="og:title" content="Jyothsna · Praveen Kumar — The Wedding">
+<meta property="og:description" content="27 &amp; 28 January 2027 · 10:00 AM · Sri Convention, Kondagunturu. With love, we invite you to celebrate with us.">
+<meta property="og:type" content="website"><meta property="og:image" content="img/wedding-invitation.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/snellroundhand_bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
-<body class="invitation-body">
-
-  <!-- Interactive Petals & Sparkle Canvas -->
-  <canvas id="petalCanvas" class="bg-canvas"></canvas>
-
-  <!-- GRAND CEREMONY DOOR OPENING INTRO VIDEO OVERLAY -->
-  <div id="introVideoOverlay" class="intro-video-overlay" role="button" aria-label="Tap to Open Grand Invitation">
-    <video
-      id="introDoorVideo"
-      class="intro-door-video"
-      src="img/intro_anim.mp4"
-      playsinline
-      webkit-playsinline
-      preload="auto"
-      muted
-    ></video>
-    
-    <!-- Minimalist Glassmorphic Push Door Badge -->
-    <div id="tapToOpenBadge" class="tap-to-open-badge">
-      <div class="glass-door-badge">
-        <span class="door-badge-text">Push the Door</span>
-      </div>
-    </div>
+<body><div id="opening" hidden role="dialog" aria-modal="true" aria-label="Wedding invitation">
+  <video playsinline preload="none" src="img/engagement.mp4" aria-label="Jyothsna and Praveen’s engagement film"></video>
+  <div class="cover">
+    <p class="label">A wedding invitation</p>
+    <p class="signature">Jyothsna <i>&amp;</i> Praveen Kumar</p>
+    <p>28 January 2027</p>
+    <button id="openFilm">Tap to open</button>
+    <small>14 seconds · With sound</small>
   </div>
-
-  <!-- FULLSCREEN RADIANT GLOW TRANSITION EFFECT -->
-  <div id="screenGlowEffect" class="screen-glow-effect"></div>
-
-  <!-- MAIN WRAPPER -->
-  <main class="invitation-main" id="mainContent">
-
-    <!-- =========================================================
-         HERO SECTION: PARALLAX STAGE (BACKGROUND + COUPLE + INVITATION ARCH)
-         ========================================================= -->
-    <section class="hero-stage-section" id="hero">
-      <div class="hero-stage-container">
-        
-        <!-- Base Background Image -->
-        <img src="img/background.png" alt="Engagement Ceremony Background" class="hero-bg-img" id="heroBgImg">
-
-        <!-- Standalone Couple Cutout with Breathing & Depth Animation -->
-        <div class="hero-couple-wrapper" id="heroCoupleWrapper">
-          <img src="img/couple.png" alt="Mandapalli Jyothsna and Palleti Praveen Kumar" class="hero-couple-img">
-          <div class="couple-soft-shadow"></div>
-        </div>
-
-        <!-- Invitation Parchment Card (Inside the Scalloped Golden Arch) -->
-        <div class="hero-arch-card" id="heroArchCard">
-          <div class="arch-card-inner">
-            
-            <div class="blessing-invocation">
-              <span class="cross-icon-wrap"><i data-lucide="sparkle"></i></span>
-              <p class="blessing-text">With the blessings of our beloved elders</p>
-              <span class="cross-icon-wrap"><i data-lucide="sparkle"></i></span>
-            </div>
-
-            <div class="ceremony-type-banner">
-              <span class="gold-line"></span>
-              <h2 class="ceremony-headline">ENGAGEMENT CEREMONY</h2>
-              <span class="gold-line"></span>
-            </div>
-
-            <div class="couple-names-block">
-              <h1 class="bride-name">Mandapalli Jyothsna</h1>
-              <div class="names-connector">
-                <span class="knot-script">&amp;</span>
-              </div>
-              <h1 class="groom-name">Palleti Praveen Kumar</h1>
-            </div>
-
-            <p class="invitation-cordial-prose">
-              cordially invite you to celebrate their Engagement Ceremony as they unite in love, faith, and lifelong togetherness.
-            </p>
-
-            <div class="ceremony-plain-date-block">
-              <p class="plain-date-text">03 October 2026</p>
-              <p class="plain-venue-text">S.S. Venue, Kondagunturu</p>
-            </div>
-
-            <div class="arch-action-group">
-              <button class="arch-btn-primary" onclick="scrollToSection('countdown-section')">
-                <i data-lucide="calendar-heart"></i> Save The Date
-              </button>
-              <button class="arch-btn-secondary" onclick="scrollToSection('venue-section')">
-                <i data-lucide="navigation"></i> View Venue
-              </button>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 1: SAVE THE DATE & LIVE COUNTDOWN (USING SECTIONBG.PNG)
-         ========================================================= -->
-    <section class="thematic-section countdown-section-bg" id="countdown-section">
-      <div class="section-overlay-texture"></div>
-      <div class="section-content-wrapper">
-        
-        <div class="section-header-pill reveal-up">
-          <i data-lucide="gem"></i>
-          <span>Save The Auspicious Date</span>
-        </div>
-        
-        <h2 class="section-title reveal-up delay-1">Counting Down to the Divine Union</h2>
-        <div class="section-title-divider">
-          <span></span><i data-lucide="heart" class="divider-heart"></i><span></span>
-        </div>
-
-        <div class="countdown-hero-card reveal-up delay-2">
-          <div class="card-gold-rim"></div>
-          
-          <div class="date-large-display">
-            <span class="day-word">Saturday</span>
-            <span class="full-date">03 October 2026</span>
-            <span class="sub-venue">S.S. Venue, Kondagunturu</span>
-          </div>
-
-          <!-- Dynamic Timer Grid -->
-          <div class="timer-grid" id="countdownGrid">
-            <div class="timer-box">
-              <span class="timer-number" id="daysVal">00</span>
-              <span class="timer-label">Days</span>
-            </div>
-            <div class="timer-box">
-              <span class="timer-number" id="hoursVal">00</span>
-              <span class="timer-label">Hours</span>
-            </div>
-            <div class="timer-box">
-              <span class="timer-number" id="minsVal">00</span>
-              <span class="timer-label">Mins</span>
-            </div>
-            <div class="timer-box">
-              <span class="timer-number" id="secsVal">00</span>
-              <span class="timer-label">Secs</span>
-            </div>
-          </div>
-
-          <!-- Calendar Add Button -->
-          <div class="calendar-buttons-row">
-            <button class="cal-btn gold-cal" id="googleCalBtn">
-              <i data-lucide="calendar-plus"></i> Add to Google Calendar
-            </button>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 2: FAMILY HERITAGE & PARENTS' BLESSINGS
-         ========================================================= -->
-    <section class="thematic-section family-section-bg" id="family-section">
-      <div class="section-overlay-texture"></div>
-      <div class="section-content-wrapper">
-        
-        <div class="section-header-pill reveal-up">
-          <i data-lucide="heart-handshake"></i>
-          <span>Sacred Bonds</span>
-        </div>
-        
-        <h2 class="section-title reveal-up delay-1">With the Blessings of Our Families</h2>
-        <div class="section-title-divider">
-          <span></span><i data-lucide="flower-2" class="divider-heart"></i><span></span>
-        </div>
-
-        <div class="family-cards-grid reveal-up delay-2">
-          
-          <!-- BRIDE'S SIDE -->
-          <div class="family-honor-card bride-card">
-            <div class="card-crest-icon">
-              <i data-lucide="sparkles"></i>
-            </div>
-            <span class="family-badge">The Bride</span>
-            <h3 class="member-name">Mandapalli Jyothsna</h3>
-            <div class="parent-lineage-box">
-              <span class="lineage-label">Daughter of</span>
-              <h4 class="parent-honored">Late Mandapalli Prasad</h4>
-              <span class="parent-amp">&amp;</span>
-              <h4 class="parent-honored">Mrs. Vijaya</h4>
-            </div>
-            <p class="family-clan-tag">Mandapalli Family</p>
-          </div>
-
-          <!-- SACRED KNOT DIVIDER -->
-          <div class="family-center-knot">
-            <div class="knot-circle">
-              <span class="knot-char">&amp;</span>
-            </div>
-            <p class="knot-phrase">Two Families United in Love &amp; Grace</p>
-          </div>
-
-          <!-- GROOM'S SIDE -->
-          <div class="family-honor-card groom-card">
-            <div class="card-crest-icon">
-              <i data-lucide="crown"></i>
-            </div>
-            <span class="family-badge">The Groom</span>
-            <h3 class="member-name">Palleti Praveen Kumar</h3>
-            <div class="parent-lineage-box">
-              <span class="lineage-label">Son of</span>
-              <h4 class="parent-honored">Mr. Palleti Ganeswara Rao</h4>
-              <span class="parent-amp">&amp;</span>
-              <h4 class="parent-honored">Mrs. Mary</h4>
-            </div>
-            <p class="family-clan-tag">Palleti Family</p>
-          </div>
-
-        </div>
-
-        <!-- HEARTFELT CLOSING QUOTE -->
-        <div class="heartfelt-quote-box reveal-up delay-3">
-          <div class="quote-symbol">“</div>
-          <p class="quote-text">
-            Your presence and blessings will make our celebration even more special.
-          </p>
-          <span class="quote-sub">— Mandapalli &amp; Palleti Families —</span>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 3: CEREMONY ORDER & SCHEDULE
-         ========================================================= -->
-    <section class="thematic-section schedule-section-bg" id="schedule-section">
-      <div class="section-overlay-texture"></div>
-      <div class="section-content-wrapper">
-
-        <div class="section-header-pill reveal-up">
-          <i data-lucide="clock"></i>
-          <span>Order of Events</span>
-        </div>
-
-        <h2 class="section-title reveal-up delay-1">Ceremony Itinerary</h2>
-        <div class="section-title-divider">
-          <span></span><i data-lucide="gem" class="divider-heart"></i><span></span>
-        </div>
-
-        <div class="timeline-container reveal-up delay-2">
-          
-          <div class="timeline-item">
-            <div class="time-col">10:00 AM</div>
-            <div class="dot-col"><div class="timeline-dot"></div></div>
-            <div class="info-col">
-              <h4>Welcoming of Guests</h4>
-              <p>Warm reception and gathering of loved ones</p>
-            </div>
-          </div>
-
-          <div class="timeline-item highlight-item">
-            <div class="time-col">10:30 AM</div>
-            <div class="dot-col"><div class="timeline-dot highlight-dot"></div></div>
-            <div class="info-col">
-              <h4>Solemn Engagement Ceremony</h4>
-              <p>Exchange of rings and prayer with elders' blessings</p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="time-col">12:00 PM</div>
-            <div class="dot-col"><div class="timeline-dot"></div></div>
-            <div class="info-col">
-              <h4>Blessings &amp; Photo Session</h4>
-              <p>Felicitations, well wishes &amp; group photographs</p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="time-col">12:30 PM</div>
-            <div class="dot-col"><div class="timeline-dot"></div></div>
-            <div class="info-col">
-              <h4>Celebratory Feast</h4>
-              <p>Grand festive lunch served in honor of the celebration</p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 4: THE GRAND VENUE & ROUTE NAVIGATION
-         ========================================================= -->
-    <section class="thematic-section venue-section-bg" id="venue-section">
-      <div class="section-overlay-texture"></div>
-      <div class="section-content-wrapper">
-
-        <div class="section-header-pill reveal-up">
-          <i data-lucide="map-pin"></i>
-          <span>The Destination</span>
-        </div>
-
-        <h2 class="section-title reveal-up delay-1">Venue &amp; Location</h2>
-        <div class="section-title-divider">
-          <span></span><i data-lucide="navigation" class="divider-heart"></i><span></span>
-        </div>
-
-        <div class="venue-main-card reveal-up delay-2">
-          <div class="venue-icon-header">
-            <div class="venue-icon-circle">
-              <i data-lucide="landmark"></i>
-            </div>
-            <h3 class="venue-title">S.S. Venue</h3>
-            <p class="venue-address">Kondagunturu, Andhra Pradesh</p>
-          </div>
-
-          <div class="venue-features-list">
-            <div class="feature-chip"><i data-lucide="sparkles"></i> Grand Banquet Hall</div>
-            <div class="feature-chip"><i data-lucide="utensils"></i> Festive Lunch</div>
-            <div class="feature-chip"><i data-lucide="car"></i> Guest Parking Available</div>
-          </div>
-
-          <div class="venue-cta-wrap">
-            <a href="https://maps.app.goo.gl/o4W5Bzf2MsF22cyV8" target="_blank" rel="noopener noreferrer" class="venue-maps-btn">
-              <i data-lucide="navigation-2"></i>
-              <span>Get Directions</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 5: SOCIAL SHARE BAR
-         ========================================================= -->
-    <section class="thematic-section share-section-bg">
-      <div class="section-overlay-texture"></div>
-      <div class="section-content-wrapper">
-        <div class="share-banner-card reveal-up">
-          <div class="share-text-side">
-            <h3 class="share-head">Share the Joy</h3>
-            <p class="share-sub">Forward this invitation card to friends &amp; family on WhatsApp.</p>
-          </div>
-          <div class="share-buttons-side">
-            <button class="btn-whatsapp" onclick="shareOnWhatsApp()">
-              <i data-lucide="share-2"></i> <span>Share on WhatsApp</span>
-            </button>
-            <button class="btn-copy" onclick="copyInviteLink()">
-              <i data-lucide="copy"></i> <span id="copyLinkText">Copy Invitation Link</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="royal-footer">
-      <p class="footer-names">Mandapalli Jyothsna &amp; Palleti Praveen Kumar</p>
-      <p class="footer-event">Engagement Ceremony &bull; 03 October 2026</p>
-      <p class="footer-venue-tag">S.S. Venue, Kondagunturu</p>
-      <div class="footer-credits">
-        With Love &amp; Blessings from Mandapalli &amp; Palleti Families
-      </div>
-    </footer>
-
-  </main>
-
-  <script src="script.js"></script>
-</body>
-</html>
+  <button id="skipFilm">Skip to invitation →</button>
+  <button id="sound" hidden>Mute</button>
+</div><div id='site'>
+<a class="skip-link" href="#invitation">Skip to invitation</a>
+<header class="site-header"><a class="monogram" href="#home" aria-label="Jyothsna and Praveen home">J<span>·</span>P</a><nav aria-label="Main navigation"><a href="#celebrations">Celebrations</a><a href="#family">Our families</a><a href="#gallery">Gallery</a><a href="#venue">Venue</a></nav><a class="header-date" href="#celebrations">27–28 Jan 2027</a></header>
+<main>
+<section id="home">
+<div id="invitation">
+<p class="label">Wedding invitation</p>
+<p class="blessing">With the blessings of our elders</p>
+<h1>Mandapalli Jyothsna <i>&amp;</i> Palleti Praveen Kumar</h1>
+<p class="date">28 January 2027 · 10:00 AM</p>
+<p>Sri Convention, Kondagunturu</p>
+<a class="button" href="#celebrations">View both celebrations ↓</a>
+</div>
+<img class="vows" src="img/vows1440.webp" srcset="img/vows640.webp 640w, img/vows1440.webp 1440w" sizes="(max-width: 800px) 100vw, 52vw" fetchpriority="high" alt="Jyothsna and Praveen Kumar holding hands beneath white flowers">
+</section>
+<section id="celebrations">
+<h2>Our celebrations</h2>
+<p class="intro">Together with our families, we invite you to join us in prayer and celebration as we begin our married life.</p>
+<div class="pair">
+<article><h3>Pradhanam</h3><time datetime="2027-01-27T10:00:00+05:30">Wednesday, 27 January 2027</time><strong>10:00 AM</strong></article>
+<article><h3>Wedding</h3><time datetime="2027-01-28T10:00:00+05:30">Thursday, 28 January 2027</time><strong>10:00 AM</strong></article>
+</div>
+<p>Both celebrations take place at <a href="#venue">Sri Convention</a>.</p>
+<a class="button" href="celebrations.ics" download>Save both dates ↓</a>
+</section>
+<section id="family">
+<h2>Our families</h2>
+<div class="pair">
+<article><img class="groom" src="img/groom1440.webp" srcset="img/groom640.webp 640w, img/groom1440.webp 1440w" sizes="(max-width: 800px) 100vw, 52vw" loading="lazy" alt="Praveen Kumar in an ivory suit"><h3>Palleti Praveen Kumar</h3><em>Son of</em>Palleti Ganeswara Rao &amp; Mrs. Mary</article>
+<article><img class="bride" src="img/bride1440.webp" srcset="img/bride640.webp 640w, img/bride1440.webp 1440w" sizes="(max-width: 800px) 100vw, 52vw" loading="lazy" alt="Jyothsna in a red and gold sari"><h3>Mandapalli Jyothsna</h3><em>Daughter of</em>Mandapalli Prasad (Late) &amp; Mrs. Vijaya</article>
+</div>
+</section>
+<section id="gallery">
+<p class="label">3 October 2026</p>
+<h2>Our engagement</h2>
+<p class="intro">Before we say “I do”, a look back at the day we said yes.</p>
+<div id="album" aria-label="Engagement photographs"></div>
+<div class="controls"><button id="back" aria-label="Previous photograph">←</button><span id="position"></span><button id="motion" aria-label="Pause slideshow">Ⅱ</button><button id="forward" aria-label="Next photograph">→</button></div>
+</section>
+<dialog aria-label="Engagement photo viewer">
+<button id="exit" aria-label="Close gallery">×</button>
+<img id="large" alt="">
+<div class="controls"><button id="prev" aria-label="Previous photo">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next photo">→</button></div>
+</dialog>
+<section id="venue"><img class="garden" src="img/garden1440.webp" srcset="img/garden640.webp 640w, img/garden1440.webp 1440w" sizes="(max-width: 800px) 100vw, 52vw" loading="lazy" alt="Engagement portrait under the floral arch"><div>
+<p class="label">Venue for both celebrations</p><h2>Sri Convention</h2>
+<p>Kondagunturu, Kesavaram Road</p>
+<p>27 &amp; 28 January 2027 · 10:00 AM</p>
+<a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Sri+Convention+Kondagunturu+Kesavaram+Road" target="_blank" rel="noopener noreferrer">Find on Google Maps ↗</a>
+</div></section>
+<section id="close"><h2>Your presence and blessings<br>are cherished.</h2>
+<a class="button" href="img/wedding-invitation.png" download="Jyothsna-Praveen.png">Download invitation ↓</a>
+<button id="share">Share invitation ↗</button><p id="status" role="status"></p></section>
+</main><footer><a href="#home">Back to the beginning ↑</a></footer></div></body></html>
